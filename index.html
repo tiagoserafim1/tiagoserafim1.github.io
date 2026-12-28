@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Tiago Serafim de Souza | Programação, suporte e vendas</title>
+<meta name="description" content="Sou o Tiago, de Barueri, SP. Me formei técnico em Manutenção e Suporte em Informática na FIEB. Teste aqui meu sistema bancário em Java e veja minhas habilidades, certificações e a experiência com vendas.">
+<link rel="canonical" href="https://tiagoserafim1.github.io/">
+<meta name="theme-color" content="#2b6aa6">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:url" content="https://tiagoserafim1.github.io/">
+<meta property="og:title" content="Tiago Serafim de Souza: programação, suporte e vendas">
+<meta property="og:description" content="Um teclado gigante em 3D em que cada tecla leva a uma experiência minha. Dá para testar os projetos.">
+<meta property="og:image" content="https://tiagoserafim1.github.io/img/previa.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Teclado branco gigante com o nome Tiago em letras douradas e, sobre as teclas, um caixa eletrônico, uma planta, um monitor de clima e um capelo de formatura">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icone.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="img/icone-180.png">
+<link rel="preload" href="fontes/serigrafia.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fontes/atkinson.woff2" as="font" type="font/woff2" crossorigin>
+<script>
+// Roda antes da primeira pintura para a página não piscar no tema errado.
+(function (r) {
+  var salvo; try { salvo = localStorage.getItem('tema'); } catch (e) {}
+  r.dataset.tema = salvo || (matchMedia('(prefers-color-scheme: dark)').matches ? 'escuro' : 'claro');
+  r.classList.add('js');
+  if (window.WebGL2RenderingContext && window.DecompressionStream && !matchMedia('(prefers-reduced-motion: reduce)').matches) r.classList.add('voo');
+})(document.documentElement);
+// O tema escolhido à mão também vale para a imagem da abertura, que por padrão segue o do sistema.
+function temaDaCapa() {
+  var escuro = document.documentElement.dataset.tema === 'escuro';
+  document.querySelectorAll('.vista source').forEach(function (s) {
+    var forma = (s.dataset.forma = s.dataset.forma || s.media.replace(/\(prefers-color-scheme: dark\)( and )?/g, '') || 'all');
+    if (/escuro/.test(s.srcset)) s.media = escuro ? forma : 'not all';
+  });
+}
+</script>
+<link rel="stylesheet" href="css/site.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "Person",
+  "name": "Tiago Serafim de Souza",
+  "url": "https://tiagoserafim1.github.io/",
+  "sameAs": ["https://github.com/tiagoserafim1", "https://www.linkedin.com/in/tiago-serafim-de-souza-82b903353"],
+  "address": { "@type": "PostalAddress", "addressLocality": "Barueri", "addressRegion": "SP", "addressCountry": "BR" },
+  "alumniOf": { "@type": "EducationalOrganization", "name": "FIEB" },
+  "jobTitle": "Closer",
+  "worksFor": { "@type": "Organization", "name": "Delivery que Vende" },
+  "knowsAbout": ["Java", "Python", "MySQL", "Hardware", "Suporte em informática"]
+}
+</script>
+</head>
+<body>
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<header class="topo">
+  <a class="marca" href="#inicio">Tiago Serafim de Souza</a>
+  <nav class="menu" aria-label="Seções">
+    <a href="#projetos">Projetos</a>
+    <a href="#habilidades">Habilidades</a>
+    <a href="#trajetoria">Trajetória</a>
+    <a href="#contato">Contato</a>
+  </nav>
+  <button class="tema" type="button" aria-label="Tema escuro" aria-pressed="false" title="Apagar a luz" hidden>
+    <svg viewBox="0 0 32 32" width="32" height="32" aria-hidden="true">
+      <path class="tema__luz" d="M17.500 13.500 27 8.500l3 14-15.500 1.500Z"/>
+      <path d="M6 28h11M11.500 28V18.500L6.500 11l7-6.500" fill="none" stroke="currentColor" stroke-width="2.200" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="m12.500 6.500 5-3.500c2.500 1 6 3.500 7.500 7L16 15c-2-1.500-3.500-5-3.500-8.500Z" fill="currentColor"/>
+    </svg>
+  </button>
+</header>
+
+<main id="conteudo" tabindex="-1">
+
+<div class="mergulho">
+  <div class="vista">
+    <picture>
+      <source media="(prefers-color-scheme: dark) and (max-width: 479px)" srcset="img/capa-celular-escuro.webp">
+      <source media="(prefers-color-scheme: dark) and (max-aspect-ratio: 1/1), (prefers-color-scheme: dark) and (max-width: 559px)" srcset="img/capa-tablet-escuro.webp">
+      <source media="(prefers-color-scheme: dark) and (max-aspect-ratio: 3/2)" srcset="img/capa-media-escuro.webp">
+      <source media="(prefers-color-scheme: dark) and (min-aspect-ratio: 9/5)" srcset="img/capa-larga-escuro.webp">
+      <source media="(prefers-color-scheme: dark)" srcset="img/capa-escuro.webp">
+      <source media="(max-width: 479px)" srcset="img/capa-celular.webp">
+      <source media="(max-aspect-ratio: 1/1), (max-width: 559px)" srcset="img/capa-tablet.webp">
+      <source media="(max-aspect-ratio: 3/2)" srcset="img/capa-media.webp">
+      <source media="(min-aspect-ratio: 9/5)" srcset="img/capa-larga.webp">
+      <img class="capa" src="img/capa.webp" width="1440" height="900" fetchpriority="high" decoding="async"
+        alt="Teclado branco gigante sobre uma mesa azul. As teclas da frente formam o nome Tiago em letras douradas. Sobre outras teclas estão um caixa eletrônico, uma planta com irrigação, um monitor de clima e um capelo de formatura. Um headset está ligado na lateral.">
+    </picture>
+    <script>temaDaCapa();</script>
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <section class="abertura" id="inicio" aria-labelledby="titulo">
+    <div class="abertura__texto">
+      <h1 id="titulo">Sou o Tiago.<br>Programo, dou suporte e trabalho com&nbsp;vendas</h1>
+      <p>Me formei técnico em Manutenção e Suporte em Informática na FIEB, em Barueri, SP. Cada tecla leva a uma experiência minha. <span class="so-js">Escolha uma para abrir.</span></p>
+      <div class="acoes">
+        <a class="tecla tecla--clara" href="#projetos">Ver projetos</a>
+        <a class="tecla tecla--vazada" href="#contato">Falar comigo</a>
+      </div>
+    </div>
+    <nav class="pontos" aria-label="Teclas da abertura" hidden>
+      <a href="#banco" data-zona="banco"><span>Sistema bancário</span></a>
+      <a href="#irrigacao" data-zona="irrigacao" data-lado="direita"><span>Irrigação automática</span></a>
+      <a href="#monitor" data-zona="monitor" data-lado="direita"><span>Monitor de clima</span></a>
+      <a href="#habilidades" data-zona="habilidades"><span>Habilidades</span></a>
+      <a href="#fieb" data-zona="formatura" data-lado="esquerda"><span>Formação</span></a>
+      <a href="#certificacoes" data-zona="certificados" data-lado="esquerda"><span>Certificações</span></a>
+      <a href="#vendas" data-zona="vendas"><span>Vendas</span></a>
+      <a href="#contato" data-zona="contato"><span>Contato</span></a>
+    </nav>
+  </section>
+
+  <article class="projeto banco" id="projetos" aria-labelledby="projetos-t">
+    <div class="projeto__intro">
+      <h2 id="projetos-t">Projetos</h2>
+      <p class="projetos__nota">São três, e dá para testar todos aqui. As demonstrações são simulações que rodam no navegador.</p>
+      <h3>Sistema bancário em Java</h3>
+      <p>Num banco, ninguém pode entrar na conta errada nem transferir o que não tem. Escrevi este programa para praticar orientação a objetos com regras assim.</p>
+    </div>
+
+    <div class="palco palco--banco" id="banco" data-peca="banco">
+      <img src="img/banco.webp" width="540" height="685" loading="lazy" decoding="async" alt="Caixa eletrônico azul e branco em cima de uma tecla, com tela, números e um extrato saindo">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+
+    <div class="painel" id="demo-banco" role="group" aria-label="Simulação do sistema bancário">
+      <p class="painel__dica">Use as teclas do caixa ou o campo abaixo. Erre a senha três vezes e veja a conta bloquear.</p>
+      <table class="contas">
+        <caption class="so-leitor">Contas para testar</caption>
+        <thead><tr><th scope="col">Conta</th><th scope="col">Número</th><th scope="col">Senha</th><th scope="col">Saldo</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Ana</th><td>1001</td><td>1234</td><td class="contas__saldo">R$&nbsp;500,00</td></tr>
+          <tr><th scope="row">Bruno</th><td>2002</td><td>4321</td><td class="contas__saldo">R$&nbsp;200,00</td></tr>
+        </tbody>
+      </table>
+      <div class="terminal" role="log" aria-label="Tela do caixa" tabindex="0"><pre>Digite o número da sua conta:
+<b>1001</b>
+Digite a senha:
+<b>0000</b>
+Senha incorreta. Tentativas restantes: 2
+Digite a senha:
+<b>1234</b>
+Bem-vindo, Ana
+Digite o número da conta que deseja transferir:
+<b>2002</b>
+Digite o valor que deseja transferir para: Bruno
+<b>150</b>
+Transferência realizada com sucesso! O novo saldo é: 350.0</pre></div>
+      <form class="entrada" autocomplete="off" hidden>
+        <label for="banco-entrada">Escolha uma opção:</label>
+        <input id="banco-entrada" type="text" inputmode="decimal" enterkeyhint="send" autocapitalize="off" spellcheck="false">
+        <button class="tecla" type="submit">Enviar</button>
+      </form>
+      <div class="respostas" role="group" aria-label="Respostas prontas" hidden></div>
+      <button class="simples reinicia" type="button" hidden>Recomeçar</button>
+      <noscript><p>Ative o JavaScript para testar. Acima está um trecho de uso do programa.</p></noscript>
+    </div>
+
+    <div class="detalhe">
+      <h4>Como funciona</h4>
+      <ol class="passos">
+        <li>Cada conta é um objeto. O saldo e a senha são privados.</li>
+        <li>Toda operação pede a conta e a senha. No terceiro erro, ela é bloqueada.</li>
+        <li>Se há saldo, o valor sai de uma conta, entra na outra e fica no extrato das duas.</li>
+      </ol>
+      <p class="tecnologias"><b>Tecnologias:</b> Java, orientação a objetos, ArrayList, IntelliJ IDEA e Git.</p>
+      <p><a class="link" href="https://github.com/tiagoserafim1/banco-java">Ver o código do banco no GitHub</a></p>
+    </div>
+  </article>
+</div>
+
+<div class="menores">
+<article class="menor" id="irrigacao" aria-labelledby="irrigacao-t">
+  <div class="palco palco--irrigacao" data-peca="irrigacao">
+    <img src="img/irrigacao.webp" width="630" height="512" loading="lazy" decoding="async" alt="Vaso com uma planta e um medidor na terra, ao lado de um reservatório com mangueira">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="menor__intro">
+    <h3 id="irrigacao-t">Irrigação automática</h3>
+    <p>Planta esquecida seca, e regar demais também estraga. No meu TCC, feito em grupo, o sistema mede a umidade da terra e rega só quando precisa.</p>
+  </div>
+
+  <div class="painel" id="demo-irrigacao" role="group" aria-label="Simulação da irrigação">
+    <p class="painel__dica">Arraste para secar a terra e espere a bomba trabalhar.</p>
+    <div class="medida">
+      <label for="solo">Umidade do solo</label>
+      <output for="solo">52%</output>
+      <input id="solo" type="range" min="0" max="100" value="52">
+      <div class="medida__faixa" aria-hidden="true"><span style="left:35%">liga em 35%</span><span style="left:60%">desliga em 60%</span></div>
+    </div>
+    <button class="tecla seca" type="button" hidden>Secar a terra</button>
+    <p class="estado" role="status">Solo úmido. Bomba desligada.</p>
+    <p class="miudo">Os limites são valores de exemplo.</p>
+  </div>
+
+  <div class="detalhe">
+    <h4>Como funciona</h4>
+    <ol class="passos">
+      <li>O sensor na terra mede a umidade.</li>
+      <li>O programa compara a medida com um limite.</li>
+      <li>Abaixo do limite, a bomba liga. Com o solo úmido, ela desliga.</li>
+    </ol>
+    <p class="tecnologias"><b>Tecnologias:</b> ESP32, sensor de umidade do solo e bomba d'água.</p>
+    <!-- Falta: link do código do TCC. Troque o parágrafo abaixo por <p><a class="link" href="ENDEREÇO">Ver o código da irrigação no GitHub</a></p> -->
+    <p class="falta">Código: em breve.</p>
+  </div>
+</article>
+
+<article class="menor" id="monitor" aria-labelledby="monitor-t">
+  <div class="palco palco--monitor" data-peca="monitor">
+    <img src="img/monitor.webp" width="630" height="512" loading="lazy" decoding="async" alt="Monitor de mesa branco com uma tela e uma luz de aviso">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+
+  <div class="menor__intro">
+    <h3 id="monitor-t">Monitor de temperatura e umidade</h3>
+    <p>Sem medir, é difícil saber se um ambiente está quente ou úmido demais. Este monitor mostra os números e avisa com LEDs.</p>
+  </div>
+
+  <div class="painel" id="demo-monitor" role="group" aria-label="Simulação do monitor">
+    <div class="medida">
+      <label for="temperatura">Temperatura</label>
+      <output for="temperatura">24 °C</output>
+      <input id="temperatura" type="range" min="0" max="50" value="24">
+    </div>
+    <div class="medida">
+      <label for="umidade">Umidade do ar</label>
+      <output for="umidade">55%</output>
+      <input id="umidade" type="range" min="0" max="100" value="55">
+    </div>
+    <p class="estado" role="status">Tudo na faixa. Luz verde acesa.</p>
+    <p class="miudo">Faixa de exemplo: de 18 a 28 °C e de 40 a 70% de umidade.</p>
+  </div>
+
+  <div class="detalhe">
+    <h4>Como funciona</h4>
+    <ol class="passos">
+      <li>O sensor mede a temperatura e a umidade do ar.</li>
+      <li>O programa confere se os valores estão na faixa.</li>
+      <li>O display mostra os números, e os LEDs avisam se algo saiu da faixa.</li>
+    </ol>
+    <p class="tecnologias"><b>Tecnologias:</b> ESP32, sensor DHT22, display OLED e LEDs.</p>
+    <!-- Falta: link do código do monitor. Troque o parágrafo abaixo por <p><a class="link" href="ENDEREÇO">Ver o código do monitor no GitHub</a></p> -->
+    <p class="falta">Código: em breve.</p>
+  </div>
+</article>
+</div>
+
+<section class="habilidades" id="habilidades" aria-labelledby="habilidades-t">
+  <div class="palco palco--teclado" data-peca="teclado">
+    <img src="img/habilidades.webp" width="1440" height="983" loading="lazy" decoding="async" alt="O teclado inteiro visto de cima, com seis teclas azuis no centro, uma para cada habilidade">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="habilidades__texto">
+    <h2 id="habilidades-t">Habilidades</h2>
+    <p>Cada uma está ligada ao lugar em que usei. Escolha uma, e o teclado mostra onde foi.</p>
+    <ul class="lista">
+      <li><button type="button" data-nome="java" data-usos="banco java"><kbd aria-hidden="true">{ }</kbd>Java <small>intermediário</small></button>
+        <p>No <a href="#banco">sistema bancário</a>, em <a href="https://github.com/tiagoserafim1/Exercicios-em-Java">exercícios no GitHub</a> e no curso Java Development, da FIAP.</p></li>
+      <li><button type="button" data-nome="python" data-usos="python"><kbd aria-hidden="true">&gt;&gt;&gt;</kbd>Python <small>básico</small></button>
+        <p>Em mais de 80 <a href="https://github.com/tiagoserafim1/Exercicios-em-Python">exercícios no GitHub</a> e no curso Python Básico, da Fundação Bradesco.</p></li>
+      <li><button type="button" data-nome="mysql" data-usos="banco"><kbd aria-hidden="true">SQL</kbd>MySQL <small>básico</small></button>
+        <p>É o próximo passo do <a href="#banco">sistema bancário</a>: guardar as contas num banco de dados.</p></li>
+      <li><button type="button" data-nome="hardware" data-usos="formatura hardware essentials"><kbd aria-hidden="true">PC</kbd>Hardware</button>
+        <p>No <a href="#fieb">curso técnico</a> e nos cursos Fundamentos do Hardware e IT Essentials, da Cisco.</p></li>
+      <li><button type="button" data-nome="sistemas" data-usos="formatura"><kbd aria-hidden="true">C:\</kbd>Windows, Linux e Office</button>
+        <p>São a base do suporte em informática, área em que <a href="#fieb">me formei</a>.</p></li>
+      <li><button type="button" data-nome="ingles" data-usos=""><kbd aria-hidden="true">EN</kbd>Inglês <small>avançado</small></button>
+        <p>Escrevo <a href="https://github.com/tiagoserafim1">meu perfil no GitHub</a> em inglês.</p></li>
+    </ul>
+  </div>
+</section>
+
+<section class="trajetoria" id="trajetoria" aria-labelledby="trajetoria-t">
+  <article class="etapa fieb" id="fieb">
+    <div class="etapa__texto">
+      <h2 id="trajetoria-t">Trajetória</h2>
+      <h3>Formação técnica na FIEB</h3>
+      <p>Me formei em 2026 como técnico em Manutenção e Suporte em Informática, em Barueri. O TCC foi a <a href="#irrigacao">irrigação automática</a>, feita em grupo.</p>
+    </div>
+    <div class="palco palco--formatura" data-peca="formatura">
+      <img src="img/formatura.webp" width="752" height="475" loading="lazy" decoding="async" alt="Capelo de formatura azul-marinho em cima de uma tecla com a inscrição FIEB 2026">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+  </article>
+
+  <article class="etapa certificacoes" id="certificacoes">
+    <h3>Certificações</h3>
+    <div class="fileira">
+      <div class="palco" data-peca="certificados">
+        <img src="img/certificados.webp" width="688" height="257" loading="lazy" decoding="async" alt="Três teclas brancas com a logo da Cisco">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <ul class="cursos">
+        <li>CCNA: Introduction to Networks<span class="so-leitor">, da Cisco</span></li>
+        <li>CyberOps<span class="so-leitor">, da Cisco</span></li>
+        <li>Fundamentos do Hardware<span class="so-leitor">, da Cisco</span></li>
+      </ul>
+    </div>
+    <div class="fileira">
+      <div class="palco" data-peca="certificados_fim">
+        <img src="img/certificados_fim.webp" width="688" height="257" loading="lazy" decoding="async" alt="Três teclas brancas com as logos da Cisco, da FIAP e da Fundação Bradesco">
+        <canvas aria-hidden="true"></canvas>
+      </div>
+      <ul class="cursos">
+        <li>IT Essentials<span class="so-leitor">, da Cisco</span></li>
+        <li>Java Development<span class="so-leitor">, da FIAP</span></li>
+        <li>Python Básico<span class="so-leitor">, da Fundação Bradesco</span></li>
+      </ul>
+    </div>
+  </article>
+
+  <article class="etapa vendas" id="vendas">
+    <div class="palco palco--headset" data-peca="headset">
+      <img src="img/headset.webp" width="752" height="569" loading="lazy" decoding="async" alt="Headset branco e preto com microfone">
+      <canvas aria-hidden="true"></canvas>
+    </div>
+    <div class="etapa__texto">
+      <h3>Vendas</h3>
+      <p>Trabalho na Delivery que Vende. Entrei como SDR, que faz o primeiro contato com o cliente. Três meses depois fui promovido a closer, que conduz a conversa até a venda. Estou nessa função desde outubro de 2026.</p>
+      <dl class="aprendi">
+        <div data-parte="ouvir"><dt>Ouvir</dt><dd>Antes de oferecer, eu pergunto. Só dá para resolver depois de entender o problema da pessoa.</dd></div>
+        <div data-parte="explicar"><dt>Explicar</dt><dd>Uso palavras que a pessoa conhece. Se ela não entendeu, quem muda a explicação sou eu.</dd></div>
+      </dl>
+    </div>
+  </article>
+</section>
+
+<section class="contato" id="contato" aria-labelledby="contato-t">
+  <div class="palco palco--contato" data-peca="contato">
+    <img src="img/contato.webp" width="1440" height="720" loading="lazy" decoding="async" alt="Canto do teclado com a tecla Enter laranja acesa, onde está escrito Contato">
+    <canvas aria-hidden="true"></canvas>
+  </div>
+  <div class="contato__texto">
+    <h2 id="contato-t">Vamos conversar</h2>
+    <p>Quer saber mais sobre um projeto ou sobre o que eu faço? Me chame por aqui.</p>
+    <ul class="canais">
+      <li><b>E-mail</b> <a class="link" href="mailto:tiagosouza336@outlook.com">tiagosouza336@<wbr>outlook.com</a> <span class="dica" id="aviso" role="status"></span></li>
+      <li><b>LinkedIn</b> <a class="link" href="https://www.linkedin.com/in/tiago-serafim-de-souza-82b903353">Tiago Serafim de Souza</a></li>
+      <li><b>GitHub</b> <a class="link" href="https://github.com/tiagoserafim1">github.com/<wbr>tiagoserafim1</a></li>
+      <li><b>Currículo</b> <a class="link" href="curriculo-tiago-serafim-de-souza.pdf">Abrir em PDF</a></li>
+    </ul>
+  </div>
+</section>
+
+</main>
+
+<footer class="rodape">
+  <p>Tiago Serafim de Souza, Barueri, SP</p>
+  <a href="#inicio">Voltar ao começo</a>
+</footer>
+
+<script defer src="js/vendor/gsap.min.js"></script>
+<script defer src="js/vendor/ScrollTrigger.min.js"></script>
+<script defer src="js/cena.js"></script>
+<script defer src="js/teclado.js"></script>
+<script defer src="js/banco.js"></script>
+<script defer src="js/demos.js"></script>
+<script defer src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,384 @@
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o nome da conta:
+Digite o saldo:
+Digite o número da conta:
+Digite a senha da conta:
+Conta criada com sucesso!
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o nome da conta:
+Digite o saldo:
+Digite o número da conta:
+Digite a senha da conta:
+Conta criada com sucesso!
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o nome da conta:
+Digite o saldo:
+Digite o número da conta:
+já existe uma conta com esse número. Tente novamente.
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta sua conta:
+Digite a senha:
+Senha incorreta. Tentativas restantes: 2
+Digite a senha:
+Senha incorreta. Tentativas restantes: 1
+Digite a senha:
+Bem vindo, Ana
+Digite o número da conta que deseja transferir:
+Digite o valor que deseja transferir para:Bruno
+Transferencia realizada com sucesso! O novo saldo é: 349.5
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Transferência enviada para: Bruno no valor de: -150.5
+Saldo atual: R$349.5
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Bruno
+Transferência recebida de: Ana no valor de: +150.5
+Saldo atual: R$351.0
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta sua conta:
+Digite a senha:
+Senha incorreta. Tentativas restantes: 2
+Digite a senha:
+Senha incorreta. Tentativas restantes: 1
+Digite a senha:
+Senha incorreta. Tentativas restantes: 0
+Conta bloqueada!
+Acesso negado.
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Nome: Ana
+Número da Conta: 1001
+Saldo: 349.5
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o valor que deseja sacar:
+Saldo insuficiente
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o valor que deseja sacar:
+Saque realizado! o novo saldo é: 300.25
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o valor que deseja sacar:
+Saldo insuficiente
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o valor que deseja depositar:
+Valor inválido
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o valor que deseja depositar:
+Depósito realizado! o novo saldo é: 2.000030025E7
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Nome: Ana
+Número da Conta: 1001
+Saldo: 2.000030025E7
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta sua conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o número da conta que deseja transferir:
+Conta destino não encontrada
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta sua conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o número da conta que deseja transferir:
+Digite o valor que deseja transferir para:Bruno
+Saldo insuficiente
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta sua conta:
+Digite a senha:
+Bem vindo, Ana
+Digite o número da conta que deseja transferir:
+Digite o valor que deseja transferir para:Ana
+Transferencia realizada com sucesso! O novo saldo é: 2.000030025E7
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Bem vindo, Ana
+Transferência enviada para: Bruno no valor de: -150.5
+Saque: -49.25
+Depósito: +2.0E7
+Transferência enviada para: Ana no valor de: -10.0
+Transferência recebida de: Ana no valor de: +10.0
+Saldo atual: R$2.000030025E7
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Acesso negado.
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Digite o número da conta:
+Digite a senha:
+Senha incorreta. Tentativas restantes: 2
+Digite a senha:
+Senha incorreta. Tentativas restantes: 1
+Digite a senha:
+Senha incorreta. Tentativas restantes: 0
+Conta bloqueada!
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Opção inválida!
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Opção inválida!
+╔══════════════════════════╗
+║       BANCO DIGITAL      ║
+╠══════════════════════════╣
+║  1 - Criar conta         ║
+║  2 - Sair                ║
+║  3 - Informações         ║
+║  4 - Sacar               ║
+║  5 - Depositar           ║
+║  6 - Transferir          ║
+║  7 - Extrato             ║
+╚══════════════════════════╝
+Opção inválida!

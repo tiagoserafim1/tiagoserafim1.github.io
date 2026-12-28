@@ -1,0 +1,367 @@
+@font-face { font-family: Serigrafia; src: url(../fontes/serigrafia.woff2) format("woff2"); font-display: swap; }
+@font-face { font-family: Atkinson; src: url(../fontes/atkinson.woff2) format("woff2"); font-weight: 400 700; font-display: swap; }
+@font-face { font-family: "JetBrains Mono"; src: url(../fontes/jetbrains-mono.woff2) format("woff2"); font-display: swap; }
+
+/* ---------- Cores: a página tem o plástico claro do teclado. Claro = luminária acesa, escuro = apagada ---------- */
+:root {
+  color-scheme: light;
+  --fundo: #eef0f1;
+  --tinta: #16202c;
+  --tinta-2: #45515e;
+  --cabo: #c3cbd2;            /* cabo sem energia */
+  --energia: #ff6a1a;          /* só no que está ligado */
+  --foco: #b23c00;
+  --manta: #2a5d92;            /* mesa azul embaixo do teclado */
+  --sobre-manta: #ffffff;
+  --sobre-manta-2: #eef5fb;
+  --beirada: #cfd6dc;          /* borda da página sobre a mesa */
+
+  /* objetos: iguais nos dois temas */
+  --tecla: #39424d;
+  --tecla-lado: #1d242c;
+  --confirma: #1f7a40;
+  --confirma-lado: #0e4a24;
+  --corrige: #e3a41c;
+  --corrige-lado: #97690a;
+  --console: #0f1a29;
+
+  --titulo: Serigrafia, "Trebuchet MS", system-ui, sans-serif;
+  --texto: Atkinson, system-ui, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+
+  --topo: 60px;
+  --margem: 24px;
+  --lado: max(var(--margem), (100% - 1312px) / 2);
+}
+[data-tema="escuro"] {
+  color-scheme: dark;
+  --fundo: #131a24;
+  --tinta: #e9eef3;
+  --tinta-2: #adb8c4;
+  --cabo: #2c3847;
+  --energia: #ff7a2e;
+  --foco: #ff9a5c;
+  --manta: #0c1828;
+  --beirada: #273140;
+  --console: #090e16;
+}
+@media (min-width: 720px) { :root { --margem: 44px; --topo: 72px; } }
+@media (min-width: 1200px) { :root { --margem: 64px; } }
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+[hidden] { display: none !important; }
+html { scroll-padding-top: calc(var(--topo) + 16px); -webkit-text-size-adjust: 100%; overflow-x: hidden; } /* com isto o corte de body vale para ele mesmo, e nada alarga a página no celular */
+@media (prefers-reduced-motion: no-preference) { html { scroll-behavior: smooth; } }
+body { position: relative; margin: 0; background: var(--fundo); color: var(--tinta); font: 400 1.0625rem/1.55 var(--texto); overflow-x: clip; }
+h1, h2, h3, h4, p, ul, ol, dl, dd { margin: 0; }
+ul, ol { padding: 0; list-style: none; }
+h1, h2, h3, h4 { font-family: var(--titulo); font-weight: 400; line-height: 1.08; letter-spacing: -.015em; text-wrap: balance; }
+h2 { font-size: clamp(2.375rem, 1.6rem + 2.7vw, 3.75rem); }
+h3 { font-size: clamp(1.625rem, 1.3rem + 1.1vw, 2.125rem); line-height: 1.14; }
+h4 { font-size: 1.25rem; line-height: 1.2; }
+p, li, dd { text-wrap: pretty; }
+a { color: inherit; }
+button, input { font: inherit; color: inherit; }
+button { cursor: pointer; }
+main { position: relative; outline: none; }
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 3px; border-radius: 4px; }
+.so-js { display: none; }
+.js .so-js { display: inline; }
+.so-leitor { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.pular { position: absolute; left: 12px; top: 0; transform: translateY(-101%); z-index: 20; padding: 12px 16px; background: var(--tinta); color: var(--fundo); border-radius: 6px; }
+.pular:focus { transform: translateY(12px); }
+.miudo, .falta { color: var(--tinta-2); font-size: .9375rem; }
+.link { font-weight: 700; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+.link:hover { text-decoration-thickness: 4px; }
+
+/* ---------- Topo ---------- */
+.topo {
+  position: absolute; inset: var(--topo) 0 auto; transform: translateY(-100%); z-index: 10;
+  display: flex; align-items: center; gap: 24px; height: var(--topo); padding-inline: var(--lado);
+  color: var(--sobre-manta); --foco: #fff;
+}
+.solto .topo { position: fixed; top: 0; background: var(--fundo); color: var(--tinta); --foco: inherit; transition: transform .25s; }
+.leitura .topo, .solto .topo:focus-within { transform: none; }
+.marca { font: clamp(15px, 4.5vw, 1.25rem)/1 var(--titulo); text-wrap: balance; text-decoration: none; margin-right: auto; padding-block: 12px; }
+.menu { display: flex; gap: 8px; }
+.menu a { padding: 12px 8px; text-decoration: none; }
+.menu a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 6px; }
+@media (max-width: 799px) { .topo { gap: 8px; } .menu { gap: 0; } }
+@media (max-width: 719px) { .menu a:not(:last-child) { display: none; } }
+.tema { display: grid; place-items: center; width: 44px; height: 44px; padding: 0; border: 0; background: none; }
+.tema__luz { fill: #ffc963; opacity: .95; transition: opacity .15s; }
+[aria-pressed="true"] .tema__luz { opacity: 0; }
+
+/* ---------- Teclas ---------- */
+.tecla {
+  --cor: var(--tecla); --borda: var(--tecla-lado);
+  display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 10px 22px;
+  border: 0; border-radius: 8px; background: var(--cor); color: #fff; box-shadow: 0 5px 0 var(--borda);
+  font: 1.125rem/1.1 var(--titulo); text-decoration: none; transition: transform .08s, box-shadow .08s;
+}
+.tecla:hover { transform: translateY(2px); box-shadow: 0 3px 0 var(--borda); }
+.tecla:active { transform: translateY(5px); box-shadow: 0 0 0 var(--borda); }
+.tecla--clara { --cor: #fff; --borda: #9fb4cb; color: #16202c; }
+.tecla--vazada { --cor: transparent; --borda: transparent; border: 2px solid #fff; }
+.tecla--vazada:hover { --cor: rgb(255 255 255 / .14); }
+.simples { padding: 10px 0; border: 0; background: none; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; font-weight: 700; }
+
+/* ---------- Cabo ---------- */
+.fio { position: absolute; z-index: 0; overflow: visible; pointer-events: none; }
+.fio path { fill: none; stroke-width: 5; stroke-linecap: round; stroke-linejoin: round; }
+.cabo { stroke: var(--cabo); }
+.corrente { stroke: var(--energia); stroke-dasharray: var(--l); }
+@media (min-width: 1080px) { .fio path { stroke-width: 8; } }
+
+/* ---------- Janelas para o 3D ---------- */
+.palco { position: relative; z-index: 1; }
+.palco img { display: block; width: 100%; height: 100%; object-fit: contain; }
+.palco canvas { position: absolute; inset: 0; width: 100%; height: 100%; touch-action: pan-y; cursor: grab; }
+.palco canvas:active { cursor: grabbing; }
+.palco.pronto img, .tem3d .palco img:not([src]), .voo.tem3d .palco--banco img { opacity: 0; } /* some só da vista: o leitor de tela continua lendo a descrição. No mergulho, o caixa está na janela fixa */
+[data-tema="escuro"] .palco img { filter: brightness(.42) saturate(.9); }
+
+/* ---------- Abertura e mergulho ---------- */
+.mergulho { position: relative; }
+.vista { position: absolute; inset: 0 0 auto; z-index: 1; height: 100vh; height: 100lvh; background: var(--manta); overflow: hidden; }
+.vista img, .vista canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.vista img { object-fit: cover; object-position: 100% 0; } /* o que sobra sai do lado do texto, nunca do teclado */
+.vista.pronto { background: none; }
+.vista.pronto img { opacity: 0; }
+.vista.saiu { visibility: hidden; }
+.voo.tem3d .vista { position: sticky; top: 0; margin-bottom: -100vh; margin-bottom: -100lvh; }
+.abertura { position: relative; z-index: 2; min-height: 100vh; min-height: 100svh; padding: calc(var(--topo) + 5vh) var(--lado) 32px; color: var(--sobre-manta); --foco: #fff; background: linear-gradient(var(--manta) 0 0) no-repeat 0 100vh / 100% 100%; background-position-y: 100lvh; } /* se o texto passar do fim da imagem, continua sobre azul */
+.voo.tem3d .abertura { background: none; }
+.topo, .abertura { --lado: max(var(--margem), (100% - 1312px) / 4); } /* em tela larga, centralizado, o texto ficaria em cima do teclado */
+.abertura__texto { max-width: min(35vw, 520px); }
+.abertura::before { content: ""; position: absolute; inset: calc(var(--topo) * -1) 30% 25% 0; z-index: -1; background: radial-gradient(farthest-side at 30% 40%, rgb(10 38 74 / .3), transparent); } /* sombra leve: a manta é mais clara justo onde fica o texto */
+.abertura h1 { font-size: clamp(2.25rem, 3.4vw, 3.625rem); line-height: 1.06; text-wrap: wrap; }
+.abertura p { max-width: min(29.5vw, 430px); margin-top: 20px; font-size: 1.125rem; }
+.acoes { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
+@media (min-aspect-ratio: 9/5) { .vista img { object-position: 50% 0; } }
+@media (max-aspect-ratio: 1/1), (max-width: 559px) { /* tela em pé, ou página muito ampliada: o teclado vai para baixo do texto */
+  .vista img { object-position: 50% var(--desce, 0); -webkit-mask: linear-gradient(transparent var(--desce, 0px), #000 calc(var(--desce, 0px) * 2)); mask: linear-gradient(transparent var(--desce, 0px), #000 calc(var(--desce, 0px) * 2)); } /* quando a imagem desce, o alto dela some aos poucos na cor da manta */
+  .abertura { padding-top: calc(var(--topo) + 12px); }
+  .abertura__texto { max-width: 560px; }
+  .abertura p { max-width: none; margin-top: 14px; }
+  .acoes { margin-top: 20px; }
+}
+@media (max-width: 719px) {
+  .abertura h1 { font-size: min(2.125rem, 9.94vw - 4.8px); } /* abaixo de 390 px, encolhe junto com o teclado e quebra nas mesmas linhas */
+  .abertura p { font-size: clamp(.9375rem, 4.97vw - 2.4px, 1.0625rem); line-height: 1.45; }
+  .acoes .tecla { padding-inline: 18px; }
+}
+@media (max-height: 480px) and (min-aspect-ratio: 1/1) { /* celular deitado */
+  :root { --topo: 54px; }
+  .abertura { padding-top: calc(var(--topo) + 6px); padding-bottom: 16px; }
+  .abertura h1 { font-size: 1.625rem; }
+  .abertura p { margin-top: 10px; font-size: .9375rem; line-height: 1.4; }
+  .acoes { margin-top: 14px; }
+  .acoes .tecla { min-height: 44px; padding-inline: 14px; font-size: 1rem; }
+}
+
+/* nomes das peças, presos a elas por uma linha. O Enter já tem "Contato" escrito nele */
+.pontos { transition: opacity .15s, visibility .15s; }
+.rolou .pontos { opacity: 0; visibility: hidden; }
+.pontos a { position: absolute; transform: translate(-50%, calc(-100% - 14px)); padding: 5px 10px 6px; border-radius: 4px; background: #fff; color: #16202c; font: 1rem/1.1 var(--titulo); text-decoration: none; white-space: nowrap; }
+.pontos a::after { content: ""; position: absolute; left: 50%; top: 100%; width: 2px; height: 14px; margin-left: -1px; background: #fff; }
+.pontos a:hover, .pontos a:hover::after { background: var(--energia); }
+.pontos [data-lado="direita"] { transform: translate(16px, -50%); }
+.pontos [data-lado="direita"]::after { left: -16px; top: 50%; width: 16px; height: 2px; margin: 0; }
+.pontos [data-lado="esquerda"] { transform: translate(calc(-100% - 16px), -50%); }
+.pontos [data-lado="esquerda"]::after { left: 100%; top: 50%; width: 16px; height: 2px; margin: 0; }
+.pontos [data-zona="contato"] { width: 120px; height: 64px; padding: 0; transform: translate(-50%, -50%); background: none; }
+.pontos [data-zona="contato"]::after { content: none; }
+.pontos [data-zona="contato"] span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+@media (max-width: 1079px) { /* em tela pequena os nomes saem e fica só a área de toque sobre cada peça */
+  .pontos a, .pontos a[data-zona] { width: 56px; height: 56px; padding: 0; transform: translate(-50%, -30%); background: none; border-radius: 8px; }
+  .pontos a::after { content: none; }
+  .pontos span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+}
+
+/* ---------- Projetos ---------- */
+.projeto { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 28px 40px; padding: 56px var(--lado); }
+.projeto > * { position: relative; z-index: 2; }
+.projeto > .palco { z-index: 1; }
+.projeto__intro > * + * { margin-top: 14px; }
+.projeto__intro h3 { margin-top: 36px; }
+.projeto__intro h3:first-child { margin-top: 0; }
+.passos { counter-reset: p; }
+.passos li { counter-increment: p; position: relative; padding-left: 34px; }
+.passos li + li { margin-top: 12px; }
+.passos li::before { content: counter(p); position: absolute; left: 0; font-weight: 700; font-size: 1.25rem; line-height: 1.32; }
+.detalhe h4 { margin-bottom: 14px; }
+.tecnologias { margin-top: 20px; }
+.tecnologias + p { margin-top: 10px; }
+
+/* o contorno serigrafado marca o que dá para operar */
+.painel { padding: 28px 20px 20px; border: 1.5px solid var(--tinta); border-radius: 6px; }
+.painel::before { content: "Simulação"; position: absolute; top: -.72em; left: 14px; padding: 0 8px; background: var(--fundo); font: 1.0625rem/1.3 var(--titulo); }
+.estado { margin-top: 16px; font-weight: 700; }
+.painel .miudo { margin-top: 6px; }
+
+.palco--banco { aspect-ratio: 52 / 66; }
+.contas { width: 100%; margin-top: 16px; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.contas th, .contas td { padding: 6px 0; text-align: left; font-weight: 400; border-bottom: 1px solid var(--cabo); }
+.contas thead th { color: var(--tinta-2); font-size: .9375rem; }
+.contas tbody th { font-weight: 700; }
+.contas th:last-child, .contas td:last-child { text-align: right; }
+.contas__saldo { white-space: nowrap; }
+.terminal { height: 216px; margin-top: 18px; padding: 12px 14px; overflow: auto; border-radius: 4px; background: var(--console); color: #dfe8f2; }
+.terminal pre { margin: 0; font: .8125rem/1.5 var(--mono); white-space: pre-wrap; overflow-wrap: anywhere; }
+.terminal b { font-weight: 400; color: #ffc04d; }
+.entrada { display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; margin-top: 14px; }
+.entrada label { grid-column: 1 / -1; font-weight: 700; }
+.resultado { display: block; margin-bottom: 2px; font-weight: 400; white-space: pre-line; }
+.bloqueada .resultado { color: var(--foco); font-weight: 700; }
+.entrada input { min-width: 0; height: 50px; padding: 0 14px; border: 1.5px solid var(--tinta); border-radius: 6px; background: transparent; font-size: 1.125rem; }
+.entrada .tecla { --cor: var(--confirma); --borda: var(--confirma-lado); }
+.respostas { display: flex; flex-wrap: wrap; gap: 10px 8px; margin-top: 18px; }
+.respostas button { min-height: 40px; padding: 6px 12px; border: 0; border-radius: 6px; background: var(--tecla); color: #fff; box-shadow: 0 4px 0 var(--tecla-lado); font-weight: 700; transition: transform .08s, box-shadow .08s; }
+.respostas button:hover { transform: translateY(1px); box-shadow: 0 3px 0 var(--tecla-lado); }
+.respostas button:active { transform: translateY(4px); box-shadow: 0 0 0 var(--tecla-lado); }
+.respostas small { font-size: .9375rem; font-weight: 400; }
+.reinicia { margin-top: 8px; }
+
+.medida { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: 4px 12px; }
+.painel__dica + .medida, .medida + .medida { margin-top: 18px; }
+.medida label { font-weight: 700; }
+.medida output { white-space: nowrap; font-size: 1.5rem; font-weight: 700; font-variant-numeric: tabular-nums; }
+.medida input { grid-column: 1 / -1; width: 100%; height: 44px; margin: 0; appearance: none; background: none; cursor: pointer; }
+.medida input::-webkit-slider-runnable-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--energia) var(--v, 50%), var(--cabo) 0); }
+.medida input::-moz-range-track { height: 8px; border-radius: 4px; background: linear-gradient(90deg, var(--energia) var(--v, 50%), var(--cabo) 0); }
+.medida input::-webkit-slider-thumb { appearance: none; width: 26px; height: 34px; margin-top: -13px; border: 0; border-radius: 5px; background: linear-gradient(90deg, var(--tecla) 46%, #fff 0 54%, var(--tecla) 0); box-shadow: 0 3px 0 var(--tecla-lado); }
+.medida input::-moz-range-thumb { width: 26px; height: 34px; border: 0; border-radius: 5px; background: linear-gradient(90deg, var(--tecla) 46%, #fff 0 54%, var(--tecla) 0); box-shadow: 0 3px 0 var(--tecla-lado); }
+.medida__faixa { position: relative; grid-column: 1 / -1; height: 34px; margin-inline: 13px; font-size: .875rem; color: var(--tinta-2); }
+.medida__faixa span { position: absolute; top: 12px; transform: translateX(-50%); white-space: nowrap; }
+.medida__faixa span::before { content: ""; position: absolute; left: 50%; top: -14px; width: 2px; height: 10px; background: currentColor; }
+.medida__faixa span:first-child { transform: translateX(-100%); }
+.medida__faixa span:first-child::before { left: calc(100% - 2px); }
+.medida__faixa span:last-child { transform: none; }
+.medida__faixa span:last-child::before { left: 0; }
+.seca { --cor: var(--corrige); --borda: var(--corrige-lado); margin-top: 14px; color: #16202c; }
+
+/* os outros dois projetos: mesmas partes, em tamanho menor */
+.menores { display: grid; gap: 56px; padding: 40px var(--lado) 64px; }
+.menor { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 22px; }
+.menor > * { position: relative; z-index: 2; }
+.menor > .palco { z-index: 1; width: min(100%, 420px); aspect-ratio: 64 / 52; margin-inline: auto; }
+.menor h3 { font-size: 1.5rem; }
+.menor__intro p { margin-top: 10px; }
+
+@media (max-width: 719px) {
+  .projeto { padding-block: 44px; }
+  .palco { margin-inline: calc(var(--margem) * -.5); }
+  .menor > .palco { width: min(84%, 330px); }
+  .palco--banco { order: -1; }
+  .voo .banco { padding-top: 10vh; scroll-margin-top: -10vh; }
+}
+@media (min-width: 720px) {
+  .projeto { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 32px; padding-block: 80px; }
+  .banco > .projeto__intro { grid-column: 1 / 7; }
+  .banco > .palco { grid-column: 7 / -1; align-self: start; }
+  .banco { row-gap: 52px; }
+  .banco > .painel { grid-column: 1 / 7; }
+  .banco > .detalhe { grid-column: 7 / -1; }
+  .menores { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 clamp(32px, 6vw, 88px); padding-block: 40px 88px; }
+  .menor { grid-row: span 4; grid-template-rows: subgrid; } /* as partes dos dois projetos ficam na mesma altura */
+  .voo .banco { padding-top: 72vh; scroll-margin-top: -72vh; }
+  .banco { grid-template-rows: auto 1fr; }
+  .painel { align-self: start; }
+}
+@media (min-width: 720px) and (max-aspect-ratio: 1/1) { .voo .banco { padding-top: 54vh; scroll-margin-top: -54vh; } }
+@media (min-width: 1200px) {
+  .banco > .projeto__intro, .banco > .detalhe { grid-column: 1 / 5; }
+  .banco > .detalhe { padding-right: 16px; } /* a quina da tecla chega perto deste texto */
+  .banco { row-gap: 28px; }
+  .banco > .palco { grid-column: 5 / 9; grid-row: 1 / 3; margin-inline: -62px; }
+  .banco > .painel { grid-column: 9 / -1; grid-row: 1 / 3; }
+}
+
+/* ---------- Habilidades: o teclado inteiro, sobre a mesa ---------- */
+.habilidades, .contato { position: relative; background: var(--manta); color: var(--sobre-manta); --foco: #fff; }
+.habilidades::before, .contato::before { content: ""; position: absolute; inset: 0 0 auto; z-index: 2; height: 6px; background: var(--beirada); box-shadow: 0 6px 22px 4px rgb(4 14 30 / .5); }
+.habilidades__texto { position: relative; z-index: 2; padding: 28px var(--margem) 56px; }
+.habilidades__texto > p { margin-top: 12px; color: var(--sobre-manta-2); }
+.lista { margin-top: 24px; }
+.lista li { position: relative; padding-left: 62px; }
+.lista li + li { margin-top: 16px; }
+.lista button { padding: 4px 0; border: 0; background: none; font: 1.375rem/1.2 var(--titulo); text-align: left; }
+.lista button:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
+/* a mesma tecla azul que afunda no 3D */
+.lista kbd { position: absolute; left: 0; top: 1px; display: grid; place-items: center; width: 46px; height: 34px; border-radius: 7px; background: #3676c2; box-shadow: 0 4px 0 #1b4c86; color: #fff; font: .9375rem/1 var(--titulo); transition: transform .1s, box-shadow .1s, background-color .1s; }
+.lista button:hover kbd { transform: translateY(1px); box-shadow: 0 3px 0 #1b4c86; }
+.lista button[aria-pressed="true"] kbd { transform: translateY(4px); box-shadow: 0 0 0 #1b4c86; background: var(--energia); color: #16202c; }
+.lista small { font: 400 1rem/1 var(--texto); color: var(--sobre-manta-2); }
+.lista p { color: var(--sobre-manta-2); }
+@media (max-width: 1079px) {
+  /* o teclado fica preso no topo e a lista passa por baixo dele */
+  .habilidades > .palco { position: sticky; top: var(--topo); z-index: 3; margin: 0; height: clamp(290px, 38vh, 420px); -webkit-mask: linear-gradient(#000 86%, transparent); mask: linear-gradient(#000 86%, transparent); background: var(--manta); }
+  .habilidades > .palco img { object-fit: cover; object-position: 0 50%; }
+}
+@media (max-width: 1079px) and (max-height: 560px) { .habilidades > .palco { position: relative; top: 0; } } /* tela baixa: preso, o teclado cobriria a lista */
+@media (min-width: 1080px) {
+  .habilidades { display: flex; align-items: center; min-height: min(100vh, 900px); }
+  .habilidades > .palco { position: absolute; inset: 0; z-index: 0; }
+  .habilidades > .palco img { object-fit: cover; }
+  .habilidades__texto { width: min(43%, 460px); margin-left: auto; margin-right: max(var(--margem), (100% - 1312px) / 2); padding: 72px 0; }
+}
+
+/* ---------- Trajetória ---------- */
+.etapa { position: relative; display: grid; grid-template-columns: minmax(0, 1fr); gap: 24px 32px; padding: 48px var(--lado); }
+.etapa > * { position: relative; z-index: 2; }
+.etapa > .palco { z-index: 1; }
+.etapa__texto > * + * { margin-top: 14px; }
+.etapa__texto h2 + h3 { margin-top: 32px; }
+.etapa__texto > .aprendi { margin-top: 28px; }
+.palco--formatura { aspect-ratio: 76 / 48; }
+.palco--headset { aspect-ratio: 70 / 53; }
+/* seis teclas com a logo de quem emitiu, três em cada fileira, e o curso embaixo da sua. Para fora sobra um espaço para a luz da tecla da ponta */
+.fileira > .palco { aspect-ratio: 720 / 282; margin: 0; }
+.fileira .palco > * { width: calc(100% + var(--margem) / 2); object-position: 0 50%; cursor: default; }
+.fileira:not(.fileira + .fileira) .palco > * { margin-left: calc(var(--margem) / -2); object-position: 100% 50%; }
+.cursos { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin-top: 6px; font-size: clamp(.9375rem, 4.45vw, 1.0625rem); text-align: center; }
+.cursos li { padding-inline: 2px; }
+.aprendi { display: grid; gap: 20px; }
+.aprendi dt { font: 1.375rem/1.2 var(--titulo); }
+.aprendi dd { margin-top: 4px; }
+@media (min-width: 720px) {
+  .etapa { grid-template-columns: repeat(12, minmax(0, 1fr)); padding-block: 72px; align-items: center; }
+  .fieb { align-items: start; }
+  .fieb > .etapa__texto { grid-column: 1 / 6; }
+  .fieb > .palco { grid-column: 6 / -1; }
+  .certificacoes { column-gap: 0; }
+  .certificacoes > h3 { grid-column: 1 / -1; }
+  .fileira { grid-column: span 6; align-self: start; } /* lado a lado, as duas viram uma fileira só */
+  .vendas > .palco { grid-column: 1 / 7; margin-left: calc(var(--margem) * -.5); }
+  .vendas > .etapa__texto { grid-column: 7 / -1; }
+}
+
+@media (min-width: 1200px) {
+  .vendas > .palco { grid-column: 1 / 8; margin: 0; }
+  .vendas > .etapa__texto { grid-column: 8 / -1; }
+}
+
+/* ---------- Contato: a última tecla ---------- */
+.contato__texto { position: relative; z-index: 2; padding: 56px var(--margem) 0; }
+.contato__texto > p { margin-top: 14px; color: var(--sobre-manta-2); }
+.contato > .palco { position: absolute; inset: 0; z-index: 0; margin: 0; }
+.contato > .palco img { object-fit: cover; }
+@media (max-width: 1079px) { /* o 3D vem depois do texto e desce com ele; a manta termina lisa, embaixo do rodapé */
+  .contato { display: flex; flex-direction: column-reverse; padding-bottom: 70px; }
+  .contato > .palco { position: relative; height: 560px; margin-top: 12px; -webkit-mask: linear-gradient(transparent, #000 60px calc(100% - 80px), transparent); mask: linear-gradient(transparent, #000 60px calc(100% - 80px), transparent); }
+  .contato > .palco img { object-position: 10% 50%; }
+}
+.canais { display: grid; grid-template-columns: max-content minmax(0, 1fr); column-gap: 12px; margin-top: 24px; font-size: clamp(1rem, 4.45vw, 1.0625rem); } /* a 360 px o e-mail ainda cabe numa linha */
+.canais li { display: grid; grid-template-columns: subgrid; grid-column: 1 / -1; align-items: baseline; justify-items: start; padding: 6px 0; overflow-wrap: anywhere; }
+.canais button { margin-block: -10px; text-align: left; } /* a área de toque passa da linha sem deixá-la mais alta que as outras */
+.dica { grid-column: 2; color: var(--sobre-manta-2); font-size: 1rem; }
+.canais b { font: 1.1875rem/1.4 var(--titulo); }
+@media (min-width: 1080px) {
+  .contato { min-height: 720px; }
+  .canais { column-gap: 14px; font-size: 1.1875rem; }
+  .contato h2 { font-size: clamp(2.375rem, 3.75vw, 3.375rem); }
+  .contato__texto { width: min(46%, 460px); margin-left: auto; margin-right: max(var(--margem), (100% - 1312px) / 2); padding: 88px 0 0; }
+}
+.rodape { position: absolute; inset: auto 0 0; z-index: 3; display: flex; flex-direction: column; align-items: flex-end; gap: 4px; padding: 24px var(--lado); color: var(--sobre-manta); --foco: #fff; }
